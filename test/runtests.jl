@@ -47,6 +47,13 @@ y2c_ = f2(y2)
     @test sum(abs.(y1c_.y .- y1_sg.y)) ≈ 0 atol = 1e-12
 end
 
+@testset "integer types other than Int64" begin
+    # window and order wider than Int64: the same type mismatch as the native Int32 on 32-bit systems
+    @test savitzky_golay(y1, Int128(11), Int128(2); deriv=Int128(0)).y ≈ y1_sg.y
+    @test savitzky_golay(y2, Int128(21), Int128(4); deriv=Int128(1)).y ≈ savitzky_golay(y2, 21, 4; deriv=1).y
+    @test savitzky_golay(y1, wts_11, Int128(11), Int128(2); deriv=Int128(0)).y ≈ savitzky_golay(y1, wts_11, 11, 2).y
+end
+
 @testset "wts argument checking" begin
     @test_throws "wts vector argument unusable" f1(y1, wts_11)
     @test_throws "Missing wts vector as second argument" (SGolay(11,1,0,1.0,haswts=true))(y1)
