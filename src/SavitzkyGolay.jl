@@ -59,7 +59,7 @@ function _savitzky_golay(y::AbstractVector, p::SGolay)
         throw(ArgumentError("Missing wts vector as second argument"))
     end
     order_range = 0 : p.order
-    hw = Int64((p.w - 1) / 2) # half-window size
+    hw = (p.w - 1) ÷ 2 # half-window size, of the same integer type as order_range
     V = zeros(2*hw + 1, length(order_range))
     _vandermonde!(V, hw, order_range)
     c = _coefficients(V, order_range, p)
@@ -73,7 +73,7 @@ function _savitzky_golay(y::AbstractVector, wts::AbstractVector, p::SGolay)
         throw(ArgumentError("wts vector argument unusable, haswts is false"))
     end
     order_range = 0 : p.order
-    hw = Int64((p.w - 1) / 2) # half-window size
+    hw = (p.w - 1) ÷ 2 # half-window size, of the same integer type as order_range
     V = zeros(2*hw + 1, length(order_range))
     _vandermonde!(V, hw, order_range)
     c = _coefficients(V, wts, order_range, p)
